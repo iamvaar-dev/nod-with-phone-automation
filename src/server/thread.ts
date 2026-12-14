@@ -353,6 +353,7 @@ export interface ThreadDependencies {
   connectedApps?: () => Promise<NonNullable<RuntimeContext['connectedApps']>>;
   localFiles?: boolean;
   computerUse?: boolean;
+  adb?: boolean;
   mcpServers?: () => Promise<NonNullable<RuntimeContext['mcpServers']>>;
   memoryContext?: () => Promise<RuntimeContext['memory']>;
   recall?: (
@@ -2418,6 +2419,7 @@ async function loadTurnContext(turn: any, dependencies: ThreadDependencies) {
           ? { computerUse: true }
           : { computerUseOff: true }
         : {}),
+      ...(dependencies.adb ? { adb: true } : {}),
       ...(mcpServers?.length ? { mcpServers } : {}),
       ...(bot ? { bot } : {}),
       bots: team.rows.map(({ id, name, job }) => ({ id, name, job })),

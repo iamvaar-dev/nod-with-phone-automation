@@ -15,7 +15,16 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { ArrowDown, Check, CornerUpLeft, LoaderCircle, Repeat, Route } from '../components/icons';
+import {
+  ArrowDown,
+  Check,
+  CornerUpLeft,
+  LoaderCircle,
+  Monitor,
+  Repeat,
+  Route,
+} from '../components/icons';
+import { MobileScreenDrawer, useMobileLiveStatus } from '../components/mobile-screen';
 import { readUiPreference, writeUiPreference } from '../lib/ui-preferences';
 
 const TraceDrawer = lazy(() =>
@@ -695,6 +704,7 @@ export function Chat({
   visibleRef.current = visible;
   const [traceOpen, setTraceOpen] = useState(() => readUiPreference('nod.trace-open') === 'true');
   const tracing = turnTraces && traceOpen;
+  const mobileLive = useMobileLiveStatus(visible);
   function toggleTrace(open: boolean) {
     setTraceOpen(open);
     writeUiPreference('nod.trace-open', String(open));
@@ -3034,6 +3044,17 @@ export function Chat({
         enabled={visible}
         botId={chat?.id}
       />
+      <Tooltip content={mobileLive.status.active ? 'Hide phone screen' : 'Show phone screen'}>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={mobileLive.status.active ? 'Hide phone screen' : 'Show phone screen'}
+          aria-pressed={mobileLive.status.active}
+          onClick={() => void (mobileLive.status.active ? mobileLive.close() : mobileLive.open())}
+        >
+          <Monitor size={16} />
+        </Button>
+      </Tooltip>
       {turnTraces && (
         <Tooltip content={tracing ? 'Hide trace' : 'Show trace'}>
           <Button
@@ -3062,10 +3083,20 @@ export function Chat({
         className="chat-page"
         files={files}
         aside={
-          tracing && (
-            <Suspense fallback={null}>
-              <TraceDrawer changed={state.turns} onClose={() => toggleTrace(false)} />
-            </Suspense>
+          (mobileLive.status.active || tracing) && (
+            <>
+              {mobileLive.status.active && (
+                <MobileScreenDrawer
+                  status={mobileLive.status}
+                  onClose={() => void mobileLive.close()}
+                />
+              )}
+              {tracing && (
+                <Suspense fallback={null}>
+                  <TraceDrawer changed={state.turns} onClose={() => toggleTrace(false)} />
+                </Suspense>
+              )}
+            </>
           )
         }
       >

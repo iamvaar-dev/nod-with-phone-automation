@@ -132,6 +132,7 @@ export interface RuntimeContext {
   localFiles?: boolean;
   computerUse?: boolean;
   computerUseOff?: boolean;
+  adb?: boolean;
   mcpServers?: ConnectedMcpServer[];
   currentMessageId?: string;
   automatic?: boolean;

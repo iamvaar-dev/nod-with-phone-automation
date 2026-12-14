@@ -143,6 +143,7 @@ const imageBudget = 16 * 1024 * 1024;
 const imageTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const parentTools = new Set([
   'computer',
+  'adb',
   'sign_in',
   'pay',
   'ask_user',
@@ -166,6 +167,7 @@ const orderedTools = new Set([
   'apps',
   'files',
   'computer',
+  'adb',
   'memory',
   'nod',
   'skills',
@@ -199,6 +201,7 @@ const delimitedTools = new Set([
   'apps',
   'files',
   'computer',
+  'adb',
   'delegate',
   'browser',
   'browser_run',

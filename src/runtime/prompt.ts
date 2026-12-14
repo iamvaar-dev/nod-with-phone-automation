@@ -101,7 +101,7 @@ function channelAvailability(context: RuntimeContext) {
 }
 
 function deviceAccess(context: RuntimeContext) {
-  if (!context.localFiles && !context.computerUse && !context.computerUseOff)
+  if (!context.localFiles && !context.computerUse && !context.computerUseOff && !context.adb)
     return "Device access: This runtime cannot reach the owner's computer. Local files and computer use run only in the Nod desktop app, so say that they work there, not that Nod can't do them.";
   const parts: string[] = [];
   if (context.localFiles)
@@ -109,6 +109,7 @@ function deviceAccess(context: RuntimeContext) {
       "work with files on the owner's computer (the files tool asks the owner to turn access on if it is off)",
     );
   if (context.computerUse) parts.push('use apps on it with the computer tool');
+  if (context.adb) parts.push('control connected Android devices over ADB with the adb tool');
   const head = parts.length
     ? `Device access: In work the owner starts here, you can ${parts.join(' and ')}.`
     : 'Device access:';
